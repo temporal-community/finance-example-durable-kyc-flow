@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="OnboardingDemo.Api/OnboardingDemo.Api.csproj" />
+  <Project Path="OnboardingDemo.Application/OnboardingDemo.Application.csproj" />
+  <Project Path="OnboardingDemo.FakeIdv/OnboardingDemo.FakeIdv.csproj" />
+  <Project Path="OnboardingDemo.Shared/OnboardingDemo.Shared.csproj" />
+  <Project Path="OnboardingDemo.Tests/OnboardingDemo.Tests.csproj" />
+  <Project Path="OnboardingDemo.Worker/OnboardingDemo.Worker.csproj" />
+</Solution>

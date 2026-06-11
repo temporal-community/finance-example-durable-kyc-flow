@@ -1,0 +1,49 @@
+## .NET build artefacts
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# SQLite DB Files
+*.db
+*.db-shm
+*.db-wal
+
+# Local Docs only
+[Dd]ocs/
+
+## VS / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## .NET tooling
+*.csproj.user
+*.lock.json
+*.nuget.props
+*.nuget.targets
+
+## Aspire runtime / dashboard state
+.aspire/
+
+## OS junk
+.DS_Store
+Thumbs.db
+
+## Logs
+*.log
+logs/
+
+## Local config overrides
+appsettings.*.local.json
+
+## Environment files (secrets) - keep .env.example, ignore real .env
+.env
+.env.*
+!.env.example
+
+## Internal scene/filming sheets
+*.gsheet

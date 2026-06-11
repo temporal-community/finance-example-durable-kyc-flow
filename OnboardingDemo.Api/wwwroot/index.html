@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temporal Bank — Compliance Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>Temporal Bank</strong>
+      <span>— Compliance Console</span>
+    </div>
+    <div class="officer">
+      <span class="officer-label">Reviewer:</span>
+      <strong>officer-007</strong>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <a href="#queue" data-tab="queue">Review Queue <span class="badge tab-count" id="queue-count">0</span></a>
+    <a href="#audit" data-tab="audit">Audit Log</a>
+  </nav>
+
+  <main>
+    <!-- Review Queue View -->
+    <section data-view="queue" hidden>
+      <div class="view-header">
+        <h1>Cases awaiting review</h1>
+      </div>
+      <div class="queue-list" id="queue-list">
+        <!-- rows rendered by JS -->
+      </div>
+      <template id="queue-row-template">
+        <article class="queue-row">
+          <div class="queue-row-main">
+            <h3 data-field="fullName"></h3>
+            <p class="meta">
+              Customer ID <code data-field="customerId"></code>
+            </p>
+          </div>
+          <div class="queue-row-state">
+            <span class="badge badge-waiting">Waiting for review</span>
+            <span class="time-waiting" data-field="timeWaiting"></span>
+          </div>
+          <div class="queue-row-escalations">
+            <span class="badge" data-field="escalationBadge"></span>
+          </div>
+          <div class="queue-row-action">
+            <a class="btn btn-primary" data-field="caseLink">Open →</a>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <!-- Case Detail View -->
+    <section data-view="case" hidden>
+      <a href="#queue" class="back-link">← Back to queue</a>
+      <div id="case-content">
+        <!-- rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Audit Log View -->
+    <section data-view="audit" hidden>
+      <div class="view-header">
+        <h1>Audit log</h1>
+        <div class="controls">
+          <label>Filter:
+            <select id="audit-filter">
+              <option value="">All terminal states</option>
+              <option value="Active">Active</option>
+              <option value="Declined">Declined</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>Started</th>
+            <th>Decided</th>
+          </tr>
+        </thead>
+        <tbody id="audit-body">
+          <!-- rendered by JS -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <small>Temporal Bank — Compliance Console · KYC Onboarding demo</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
