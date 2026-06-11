@@ -36,12 +36,29 @@ POSTGRES_DB=onboarding
 POSTGRES_PORT=5432
 ```
 
+---
+
 ### API Project Config
 The API project requires the same database credentials as suppled to Docker. Update the connection string in [`OnboardingDemo.Api/appsettings.Development.json`](OnboardingDemo.Api/appsettings.Development.json) with the values you set in `.env`.
+
+---
 
 ### Worker Project Config
 The Worker project requires the same database credentials as suppled to Docker. Update the connection string in [`OnboardingDemo.Worker/appsettings.Development.json`](OnboardingDemo.Worker/appsettings.Development.json) with the values you set in `.env`.
 
+The worker will also send webhooks to Slack when:
+
+1. An application needs a compliance officer to review
+2. The review SLA is breached
+
+To use this part of the solution you will need to create a webook app in Slack as [described here](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) and populte the following configuraiton elements in [`OnboardingDemo.Worker/appsettings.Development.json`](OnboardingDemo.Worker/appsettings.Development.json) with the webhook endpoint urls:
+
+- `ComplianceWebhookUrl`
+- `EscalationWebhookUrl`
+
+---
+
+### Start up
 
 Then start each of the four solution components in its own terminal:
 
@@ -80,15 +97,14 @@ A single workflow drives each customer from submission to a terminal state:
 
 The workflow logic lives in [`OnboardingWorkflow.cs`](OnboardingDemo.Application/Workflows/OnboardingWorkflow.cs), which is heavily commented to explain the Temporal concepts at each step.
 
-## Compliance Console
-
-The console is the fastest way to see the demo end-to-end. It's served from the API root and talks to the same JSON endpoints documented below (vanilla HTML/CSS/JS, no framework - see `OnboardingDemo.Api/wwwroot/`).
-
-- **`#queue`** - cases awaiting human review, oldest-waiting first; auto-refreshes every 5 seconds. Click a row to open the case.
-- **`#case/{customerId}`** - single-case detail with Approve / Decline buttons and a notes field. Submitting returns you to the queue.
-- **`#audit`** - every terminal case (Active / Declined / Rejected), with status filtering.
 
 ## Try it out
+
+1. Open the Temporl UI to view workflow activity: http://localhost:8233
+2. Open the Compliance Console to action any Compliance officer requets (or this can be done via API as described below)
+
+>[!NOTE]
+> New KYC requests are raised directly by making calls to the API as describved below.
 
 The API listens on `http://localhost:5000`. The Fake IDV provider routes by name so you can drive any path deterministically:
 
@@ -121,6 +137,8 @@ While the workflow waits, query its live state:
 curl http://localhost:5000/customers/<customerId>
 # { "step": "WaitingForReview", "startedAt": "...", "waitingSince": "...", "escalationCount": 0 }
 ```
+
+You can also view the running workflow in the Temppral Web UI
 
 Send the decision:
 
